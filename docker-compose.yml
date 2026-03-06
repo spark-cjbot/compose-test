@@ -1,15 +1,11 @@
 services:
   web:
     image: nginx:alpine
-    ports:
-      - "80:80"
+    network_mode: host
     volumes:
       - ./index.html:/usr/share/nginx/html/index.html:ro
-    depends_on:
-      - api
 
   api:
     image: hashicorp/http-echo
+    network_mode: host
     command: ["-text=hello from compose API", "-listen=:5678"]
-    ports:
-      - "5678:5678"
